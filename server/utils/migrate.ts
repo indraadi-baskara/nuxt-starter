@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { useStorage } from "#internal/nitro";
+import { resolveDatabaseUrl } from "./dbUrl";
 
 let migrated = false;
 let migrating: Promise<void> | null = null;
@@ -9,8 +10,11 @@ export async function ensureMigrated(): Promise<void> {
   if (migrated) return;
   if (migrating) return migrating;
   migrating = (async () => {
-    const url = process.env.NUXT_DATABASE_URL || process.env.DATABASE_URL;
-    if (!url) {
+    // Same resolver as the query path — never let the guard point at a different DB.
+    let url: string;
+    try {
+      url = resolveDatabaseUrl();
+    } catch {
       console.warn("[migrate] skip: no DATABASE_URL");
       return;
     }
@@ -81,7 +85,9 @@ export async function ensureMigrated(): Promise<void> {
       } catch (e: any) { console.warn("[migrate] seed B2B warn:", e.message?.slice(0,200)) }
       migrated = true;
     } catch (e: any) {
-      console.error("[migrate] failed:", e.message?.slice(0, 500));
+      const cause = e?.cause?.code || e?.cause?.message || e?.sourceError?.code || "-";
+      const host = (() => { try { return new URL(url).host } catch { return "(unparsable url)" } })();
+      console.error(`[migrate] failed host=${host} cause=${cause}:`, e.message?.slice(0, 500));
       throw e;
     }
   })();
