@@ -87,8 +87,12 @@ export async function ensureMigrated(): Promise<void> {
     } catch (e: any) {
       const cause = e?.cause?.code || e?.cause?.message || e?.sourceError?.code || "-";
       const host = (() => { try { return new URL(url).host } catch { return "(unparsable url)" } })();
-      console.error(`[migrate] failed host=${host} cause=${cause}:`, e.message?.slice(0, 500));
-      throw e;
+      // Fail open. Migrations also run at build time (netlify.toml), so a guard
+      // hiccup must not 500 every route that awaits it — the real query below
+      // will surface a genuine outage with proper context. Skip retries in this
+      // instance so a dead endpoint doesn't add a failed fetch to every request.
+      migrated = true;
+      console.error(`[migrate] guard failed, continuing without it — host=${host} cause=${cause}:`, e.message?.slice(0, 500));
     }
   })();
   return migrating;
