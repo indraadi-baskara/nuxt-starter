@@ -10,8 +10,15 @@ const name = "Smoke API";
 function assert(cond, msg) {
   if (!cond) throw new Error(msg);
 }
+// Read the body only on failure: a Response body can be consumed once, so
+// `assert(r.ok, `${r.status} ${await r.text()}`)` would drain it before r.json().
+async function assertOk(res, label) {
+  if (res.ok) return;
+  const body = (await res.text()).slice(0, 300);
+  throw new Error(`${label} ${res.status} ${body}`);
+}
 
-let cookie = "";
+const jar = new Map();
 function storeCookie(res) {
   const sc = res.headers.getSetCookie?.() ?? [];
   // also handle single set-cookie
@@ -19,11 +26,19 @@ function storeCookie(res) {
   const all = sc.length ? sc : single ? [single] : [];
   for (const c of all) {
     const kv = c.split(";")[0];
-    if (kv) cookie += (cookie ? "; " : "") + kv;
+    const i = kv.indexOf("=");
+    if (i > 0) jar.set(kv.slice(0, i).trim(), kv.slice(i + 1));
   }
 }
+// Send one value per cookie name (last write wins), like a browser. Appending
+// duplicates makes the server read the first — e.g. the anonymous session that
+// public endpoints set — instead of the fresh login.
+function cookieHeader() {
+  return [...jar].map(([name, value]) => `${name}=${value}`).join("; ");
+}
 function headers(extra = {}) {
-  return { "Content-Type": "application/json", ...(cookie ? { Cookie: cookie } : {}), ...extra };
+  const c = cookieHeader();
+  return { "Content-Type": "application/json", ...(c ? { Cookie: c } : {}), ...extra };
 }
 
 async function jfetch(path, opts = {}) {
@@ -38,7 +53,7 @@ async function jfetch(path, opts = {}) {
 console.log(`[smoke] base=${base} email=${email}`);
 
 let r = await jfetch("/api/inventory/stats");
-assert(r.ok, `stats ${r.status} ${await r.text()}`);
+await assertOk(r, "stats");
 let stats = await r.json();
 console.log(`[smoke] stats totalSku=${stats.totalSku} ready=${stats.readyRatioFormatted}`);
 assert(stats.totalSku >= 1, "no SKUs");
@@ -62,12 +77,12 @@ assert(r.ok || r.status === 409, "register failed");
 
 // login to get session cookie (register may already set it, but ensure)
 r = await jfetch("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
-console.log(`[smoke] login ${r.status} cookie=${cookie ? "yes" : "no"}`);
-assert(r.ok, `login ${r.status} ${await r.text()}`);
+console.log(`[smoke] login ${r.status} cookie=${jar.has("nuxt-session") ? "yes" : "no"}`);
+await assertOk(r, "login");
 
 // add to cart
 r = await jfetch("/api/cart", { method: "POST", body: JSON.stringify({ sku, qty: 1 }) });
-assert(r.ok, `cart post ${r.status} ${await r.text()}`);
+await assertOk(r, "cart post");
 console.log(`[smoke] cart add ok`);
 
 // verify cart
@@ -94,13 +109,13 @@ assert(order.id?.startsWith("VG-ORD-"), "bad order id");
 
 // fetch order detail
 r = await jfetch(`/api/orders/${encodeURIComponent(order.id)}`);
-assert(r.ok, `order get ${r.status} ${await r.text()}`);
+await assertOk(r, "order get");
 let detail = await r.json();
 console.log(`[smoke] order detail items=${detail.items?.length}`);
 
 // pdf invoice
 r = await jfetch(`/api/docs/invoice?orderId=${encodeURIComponent(order.id)}`);
-assert(r.ok, `invoice ${r.status} ${await r.text()}`);
+await assertOk(r, "invoice");
 let ct = r.headers.get("content-type") || "";
 assert(ct.includes("application/pdf"), `invoice ct ${ct}`);
 let buf = Buffer.from(await r.arrayBuffer());
