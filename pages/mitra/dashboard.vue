@@ -47,7 +47,7 @@ onMounted(load)
         <div class="flex flex-wrap items-center gap-2 text-label-sm uppercase">
           <span class="bg-black text-white px-2 py-1">MITRA RESMI</span>
           <span class="bg-[#ff5722] text-white border-2 border-black px-2 py-1">B2B 8/12/18% · TOP 14/30 HARI</span>
-          <span class="bg-white border-2 border-black px-2 py-1">DEPOT PENGAPON SMG-01 — DOK D-04</span>
+          <span class="bg-white border-2 border-black px-2 py-1">DEPOT PERMATA PURI SMG-01 — DOK D-04</span>
         </div>
         <h1 class="text-headline-xl uppercase tracking-tighter mt-4 leading-none">PORTAL MITRA BENGKEL</h1>
         <p class="text-body-sm text-on-surface-variant mt-1">Harga termin otomatis, plafon kredit live, dan prioritas dispatch — sinkron per NIB terverifikasi.</p>

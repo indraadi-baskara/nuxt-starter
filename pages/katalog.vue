@@ -37,7 +37,7 @@ function onGarasiChange(v: any) {
           </FilterPanel>
           <div class="border-2 border-black bg-[#fff4d6] p-3">
             <p class="text-label-sm uppercase font-bold flex items-center gap-1"><Icon name="i-lucide-headset" class="size-4" /> Butuh verifikasi teknis?</p>
-            <p class="text-body-sm mt-1">Konsultasikan foto VIN/STNK dengan Kepala Mekanik Depot Pengapon.</p>
+            <p class="text-body-sm mt-1">Konsultasikan foto VIN/STNK dengan Kepala Mekanik Depot Permata Puri.</p>
             <a href="https://wa.me/6281128900000" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-[#25d366] text-white border-2 border-black px-3 py-1.5 text-label-sm font-bold"><Icon name="i-lucide-message-circle" class="size-4" /> WHATSAPP MEKANIK DEPOT</a>
           </div>
         </aside>

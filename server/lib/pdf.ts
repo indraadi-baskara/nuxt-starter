@@ -5,7 +5,7 @@ export async function makeInvoicePdf(data: { fakturNo: string; orderId: string; 
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const draw = (t: string, x: number, y: number, s = 10, f = font, c = rgb(0, 0, 0)) => page.drawText(t, { x, y, size: s, font: f, color: c });
-  draw("VEMS GARAGE • SMG-01 PENGAPON", 40, 800, 12, bold);
+  draw("VEMS GARAGE • SMG-01 PERMATA PURI", 40, 800, 12, bold);
   draw(`e-Faktur DJP Mock — ${data.fakturNo}`, 40, 780, 10, bold, rgb(0.8, 0.2, 0));
   draw(`Order: ${data.orderId}`, 40, 760, 9);
   draw(`Customer: ${data.customer.name}`, 40, 740, 9);
@@ -25,7 +25,7 @@ export async function makeSuratJalanPdf(data: { sjNo: string; orderId: string; c
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const draw = (t: string, x: number, y: number, s = 10, f = font) => page.drawText(t, { x, y, size: s, font: f });
-  draw("SURAT JALAN GUDANG — DOCK-01 PENGAPON", 40, 800, 12, bold);
+  draw("SURAT JALAN GUDANG — DOCK-01 PERMATA PURI", 40, 800, 12, bold);
   draw(`No: ${data.sjNo}`, 40, 780, 10, bold);
   draw(`Order: ${data.orderId} • Kurir: ${data.courier}`, 40, 760, 9);
   draw(`Penerima: ${data.customer.name} — ${data.customer.phone}`, 40, 740, 9);

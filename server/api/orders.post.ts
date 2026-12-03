@@ -8,7 +8,7 @@ const Body = z.object({
   courier: z.string().min(1),
   items: z.array(z.object({ sku: z.string(), qty: z.number().int().min(1) })).optional(),
 });
-const courierFee: Record<string, number> = { "SAME-DAY SMG (45 MENIT)": 25000, "REGULER J&T / JNE (1-2 HARI)": 15000, "AMBIL DI DEPOT PENGAPON": 0 };
+const courierFee: Record<string, number> = { "SAME-DAY SMG (45 MENIT)": 25000, "REGULER J&T / JNE (1-2 HARI)": 15000, "AMBIL DI DEPOT PERMATA PURI": 0 };
 export default defineEventHandler(async (event) => {
   const auth: any = (event.context as any).auth;
   if (!auth?.user) throw createError({ statusCode: 401, message: "Login required" });

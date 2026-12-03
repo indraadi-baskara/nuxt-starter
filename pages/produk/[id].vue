@@ -31,7 +31,7 @@ const lokasi = computed(() => {
   let specs: Array<{ label: string; value: string }> = []
   if (Array.isArray(raw)) specs = raw
   else if (typeof raw === "string") { try { const p = JSON.parse(raw); specs = Array.isArray(p) ? p : [] } catch {} }
-  return specs.find((s) => /lokasi|rak/i.test(s.label))?.value ?? "Depot Pengapon SMG-01"
+  return specs.find((s) => /lokasi|rak/i.test(s.label))?.value ?? "Depot Permata Puri SMG-01"
 })
 const qty = ref(1)
 const vinInput = ref("")
@@ -118,7 +118,7 @@ function buyNow() { addToCart(); navigateTo('/keranjang') }
               </div>
             </div>
           </div>
-          <p class="text-body-sm text-center mt-2 text-on-surface-variant">Same-day SMG 45 menit • Ambil di Depot Pengapon gratis.</p>
+          <p class="text-body-sm text-center mt-2 text-on-surface-variant">Same-day SMG 45 menit • Ambil di Depot Permata Puri gratis.</p>
         </VgCard>
 
         <!-- Bundle -->
@@ -133,7 +133,7 @@ function buyNow() { addToCart(); navigateTo('/keranjang') }
         </VgCard>
 
         <VgCard class="p-4 bg-[#ffdbd1] border-black">
-          <p class="text-label-sm text-black font-bold">Garansi 100% orisinal — retur fisik Depot Pengapon. Cek keaslian via serial.</p>
+          <p class="text-label-sm text-black font-bold">Garansi 100% orisinal — retur fisik Depot Permata Puri. Cek keaslian via serial.</p>
           <NuxtLink to="/cek-keaslian" class="inline-block mt-2 text-label-sm underline text-black">Cek Keaslian →</NuxtLink>
         </VgCard>
       </div>

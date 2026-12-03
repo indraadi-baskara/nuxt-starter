@@ -61,11 +61,11 @@ function submit() { emit("search", q.value.trim()) }
               <span class="text-label-sm uppercase bg-[#e2e2e2] px-2 py-0.5 border border-black">SPEC: CERTIFIED</span>
             </div>
             <div class="relative w-full h-64 border-[3px] border-black overflow-hidden bg-black mb-4">
-              <img src="/images/depot/interior.jpg" alt="Unit dispatch Vems Garage Pengapon" class="w-full h-full object-cover grayscale contrast-125" loading="lazy" />
+              <img src="/images/depot/interior.jpg" alt="Unit dispatch Vems Garage Permata Puri" class="w-full h-full object-cover grayscale contrast-125" loading="lazy" />
               <div class="absolute bottom-2 left-2 bg-black text-white border border-white px-2 py-1 text-label-sm tracking-wider uppercase">INSPEKSI LOT: #2025-SMG-GENUINE</div>
             </div>
             <div class="bg-white border-2 border-black divide-y-2 divide-black text-label-sm">
-              <div class="flex justify-between items-center px-3 py-1.5"><span class="text-[#444748] uppercase">Pusat Distribusi</span><span class="font-bold uppercase">Kawasan Industri Pengapon, Semarang</span></div>
+              <div class="flex justify-between items-center px-3 py-1.5"><span class="text-[#444748] uppercase">Pusat Distribusi</span><span class="font-bold uppercase">Cluster Permata Prima, Ngaliyan, Semarang</span></div>
               <div class="flex justify-between items-center px-3 py-1.5"><span class="text-[#444748] uppercase">Jangkauan Same-Day</span><span class="font-bold uppercase text-[#ff5722]">Semarang Kota, Ungaran, Kendal, Demak</span></div>
               <div class="flex justify-between items-center px-3 py-1.5"><span class="text-[#444748] uppercase">Sertifikasi Legal</span><span class="font-bold uppercase">ATPM Direct Authorized Lot</span></div>
             </div>

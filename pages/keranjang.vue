@@ -43,7 +43,7 @@ const tierHint = computed(() => auth.user.value?.role === 'bengkel_partner' ? 'B
             </div>
             <div v-if="cart.items.value.length" class="flex justify-between items-center mt-2 border-t-2 border-black pt-3">
               <button class="text-label-sm underline" @click="cart.clear()">Kosongkan keranjang</button>
-              <span class="text-body-sm text-on-surface-variant">Vems Express Pengapon — 45 menit SMG</span>
+              <span class="text-body-sm text-on-surface-variant">Vems Express Permata Puri — 45 menit SMG</span>
             </div>
           </div>
 

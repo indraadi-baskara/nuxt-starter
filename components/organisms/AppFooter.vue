@@ -20,7 +20,7 @@
       <div>
         <h4 class="text-label-md mb-3">Hubungi</h4>
         <p class="text-body-sm text-white/70">Hotline Bengkel &amp; Part: (024) 7692-8800</p>
-        <p class="text-body-sm text-white/70">Pengapon, Semarang — Same-day se-Jateng</p>
+        <p class="text-body-sm text-white/70">Permata Puri, Semarang — Same-day se-Jateng</p>
       </div>
     </div>
     <div class="border-t-2 border-white/20 px-4 lg:px-10 py-4 flex items-center justify-between">

@@ -1,6 +1,6 @@
 # Vem Garage — Suku Cadang Asli Semarang
 
-Depot Pengapon SMG-01 · OEM neo-brutalist storefront · Neon Postgres · Netlify SSR.
+Depot Permata Puri SMG-01 · OEM neo-brutalist storefront · Neon Postgres · Netlify SSR.
 
 > Starter was `netlify-templates/nuxt-starter`. This repo is now Vem Garage: catalog with VIN-fitment (`GarasiSaya`), B2B tiers 8/12/18%, depot inventory reservations, serial verification, PDF e-Faktur/surat jalan.
 

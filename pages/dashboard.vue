@@ -34,9 +34,9 @@ onMounted(load)
     <section class="w-full bg-surface-container-lowest border-b-2 border-black">
       <div class="max-w-7xl mx-auto px-4 lg:px-10 py-6">
         <div class="flex flex-wrap items-center gap-2 text-label-sm uppercase">
-          <span class="bg-black text-white px-2 py-1 flex items-center gap-1"><Icon name="i-lucide-factory" class="size-3" /> DEPOT PENGAPON SMG-01</span>
+          <span class="bg-black text-white px-2 py-1 flex items-center gap-1"><Icon name="i-lucide-factory" class="size-3" /> DEPOT PERMATA PURI SMG-01</span>
           <span class="bg-emerald-600 text-white px-2 py-1">OPERATIONAL</span>
-          <span class="bg-white border-2 border-black px-2 py-1">DISPATCH SIAP — JL. PENGAPON NO.44</span>
+          <span class="bg-white border-2 border-black px-2 py-1">DISPATCH SIAP — JL. PERMATA V BLOK AIIA NO 12A</span>
           <a href="tel:+622476928800" class="bg-[#ff5722] text-white border-2 border-black px-2 py-1 flex items-center gap-1"><Icon name="i-lucide-phone" class="size-3" /> (024) 7692-8800</a>
         </div>
         <h1 class="text-headline-xl uppercase tracking-tighter mt-4 leading-none">DASHBOARD AKUN</h1>

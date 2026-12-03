@@ -2,7 +2,7 @@
 definePageMeta({ layout: "default" })
 useHead({ title: "Pusat Bantuan, SOP Garansi & Retur — Vems Garage" })
 const faqs = [
-  { q: "Bagaimana klaim garansi orisinal?", a: "Bawa faktur + kemasan ber-serial ke Depot Pengapon. Verifikasi via /cek-keaslian. Garansi 100% orisinal 300% jika palsu." },
+  { q: "Bagaimana klaim garansi orisinal?", a: "Bawa faktur + kemasan ber-serial ke Depot Permata Puri. Verifikasi via /cek-keaslian. Garansi 100% orisinal 300% jika palsu." },
   { q: "Berapa lama retur fisik?", a: "14 hari tanpa debat jika VIN mismatch atau cacat pabrik. Segel Vems harus utuh — Dok D-04 langsung tukar." },
   { q: "Apakah bengkel rekanan dapat harga B2B?", a: "Ya — daftar di /verifikasi dengan NIB. Approved → tier 8/12/18% + TOP 14 hari otomatis." },
   { q: "e-Faktur B2B diterbitkan kapan?", a: "Otomatis saat packing — fakturNo di detail pesanan + invoice PDF + surat jalan." },
@@ -22,13 +22,13 @@ function submitTicket() { if (!ticket.invoice || !ticket.wa) return; sent.value 
         <div class="flex flex-wrap gap-2 text-label-sm">
           <span class="bg-black text-white px-2 py-1">TERMINAL: AKTIF 24/7</span>
           <span class="bg-white border-2 border-black px-2 py-1">RESPON TIKET: ~12 MENIT</span>
-          <span class="bg-emerald-600 text-white px-2 py-1">DOK RETUR: D-04 PENGAPON READY</span>
+          <span class="bg-emerald-600 text-white px-2 py-1">DOK RETUR: D-04 PERMATA PURI READY</span>
         </div>
         <h1 class="text-headline-xl uppercase tracking-tighter mt-3">PUSAT BANTUAN TEKNIS & DOKUMEN RETUR FISIK</h1>
-        <p class="text-body-md text-on-surface-variant max-w-3xl mt-2">Transparansi penuh tanpa birokrasi. <strong>100% uang kembali VIN Fitment Guarantee</strong>, cacat pabrik, atau tukar spesifikasi langsung di Pengapon. QC Kepala On-Duty: Ir. Haryanto (DEPOT-01) — DJP E-NOFA Synchronous.</p>
+        <p class="text-body-md text-on-surface-variant max-w-3xl mt-2">Transparansi penuh tanpa birokrasi. <strong>100% uang kembali VIN Fitment Guarantee</strong>, cacat pabrik, atau tukar spesifikasi langsung di Permata Puri. QC Kepala On-Duty: Ir. Haryanto (DEPOT-01) — DJP E-NOFA Synchronous.</p>
         <div class="mt-4 flex flex-wrap gap-2 text-label-sm">
           <NuxtLink to="#klaim" class="bg-[#ff5722] text-white border-2 border-black px-3 py-1.5 font-bold">AKSES CEPAT: KLAIM GARANSI & RETUR →</NuxtLink>
-          <NuxtLink to="/lokasi" class="bg-white border-2 border-black px-3 py-1.5 font-bold">LOKASI D-04 PENGAPON</NuxtLink>
+          <NuxtLink to="/lokasi" class="bg-white border-2 border-black px-3 py-1.5 font-bold">LOKASI D-04 PERMATA PURI</NuxtLink>
           <NuxtLink to="/cek-keaslian" class="bg-black text-white border-2 border-black px-3 py-1.5 font-bold">CEK KEASLIAN SERIAL</NuxtLink>
         </div>
       </div>
@@ -92,7 +92,7 @@ function submitTicket() { if (!ticket.invoice || !ticket.wa) return; sent.value 
           </div>
           <div class="mt-4 border-t-2 border-black pt-3 text-body-sm">
             <p class="font-bold">DROP POINT & HOTLINE</p>
-            <p class="mt-1">Dok D-04: Jl. Pengapon No.42-44, Kemijen, Semarang Timur — <a href="https://maps.google.com/?q=Jl+Pengapon+No+42+Semarang" target="_blank" class="underline">Maps</a></p>
+            <p class="mt-1">Dok D-04: Cluster Permata Prima, Jl. Permata V Blok AIIA No 12A, Ngaliyan — <a href="https://maps.google.com/?q=Cluster+Permata+Prima,+Jalan+Permata+V+Blok+AIIA+No+12A,+Ngaliyan,+Semarang" target="_blank" class="underline">Maps</a></p>
             <p>QC WA: +62 811-2890-VEMS • Dispatch: (024) 354-8890</p>
           </div>
         </VgCard>

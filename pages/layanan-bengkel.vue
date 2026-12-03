@@ -30,7 +30,7 @@ watch(q, () => load())
       <div class="max-w-7xl mx-auto px-4 lg:px-10 py-6">
         <div class="flex flex-wrap gap-2 text-label-sm">
           <span class="bg-black text-white px-2 py-1 flex items-center gap-1"><Icon name="i-lucide-network" class="size-3" /> JARINGAN 14 BENGKEL TERVERIFIKASI</span>
-          <span class="bg-[#ff5722] text-white px-2 py-1">COVERAGE 35 KM DARI PENGAPON</span>
+          <span class="bg-[#ff5722] text-white px-2 py-1">COVERAGE 35 KM DARI PERMATA PURI</span>
           <span class="bg-white border-2 border-black px-2 py-1">GARANSI PASANG 30 HARI</span>
           <span class="bg-emerald-600 text-white px-2 py-1">VOUCHER JASA 20% AKTIF</span>
         </div>
@@ -40,7 +40,7 @@ watch(q, () => load())
             <p class="text-body-md text-on-surface-variant mt-3">Beli part, pilih bengkel rekanan terdekat — jasa pasang diskon 20% + garansi 30 hari. Teknisi tersertifikasi, booking via WhatsApp, antrian < 2 jam.</p>
             <div class="mt-4 flex flex-wrap gap-2">
               <NuxtLink to="/verifikasi" class="bg-[#ff5722] text-white border-2 border-black px-4 py-2 text-label-sm font-bold">DAFTAR JADI REKANAN →</NuxtLink>
-              <a href="https://maps.google.com/?q=Jl+Pengapon+No+88+Semarang" target="_blank" class="bg-white border-2 border-black px-4 py-2 text-label-sm font-bold flex items-center gap-1"><Icon name="i-lucide-map-pinned" class="size-4" /> LIHAT PETA SEMARANG RAYA</a>
+              <a href="https://maps.google.com/?q=Cluster+Permata+Prima,+Jalan+Permata+V+Blok+AIIA+No+12A,+Ngaliyan,+Semarang" target="_blank" class="bg-white border-2 border-black px-4 py-2 text-label-sm font-bold flex items-center gap-1"><Icon name="i-lucide-map-pinned" class="size-4" /> LIHAT PETA SEMARANG RAYA</a>
             </div>
             <div class="mt-4 grid grid-cols-3 gap-2 text-center">
               <div class="border-2 border-black bg-black text-white p-3"><div class="text-headline-md">14</div><div class="text-label-sm uppercase">Bengkel Aktif</div></div>
@@ -81,7 +81,7 @@ watch(q, () => load())
               <span class="bg-[#ff5722] text-white px-2 py-0.5 text-[10px] font-bold uppercase">REM & KAKI-KAKI</span>
               <span class="bg-black text-white px-2 py-0.5 text-[10px] font-bold uppercase">MESIN</span>
             </div>
-            <div class="mt-3 text-body-sm flex items-center gap-1"><Icon name="i-lucide-map-pin" class="size-3" /> {{ p.address ?? 'Semarang Raya — hub Pengapon' }}</div>
+            <div class="mt-3 text-body-sm flex items-center gap-1"><Icon name="i-lucide-map-pin" class="size-3" /> {{ p.address ?? 'Semarang Raya — hub Permata Puri' }}</div>
             <div class="mt-auto pt-3 flex gap-2">
               <a :href="`https://wa.me/6281228000000?text=Halo%20${encodeURIComponent(p.name)}`" target="_blank" class="flex-1 bg-[#25d366] text-white border-2 border-black px-3 py-1.5 text-label-sm font-bold text-center">WA Bengkel</a>
               <NuxtLink :to="`/verifikasi`" class="flex-1 bg-white border-2 border-black px-3 py-1.5 text-label-sm font-bold text-center">Detail</NuxtLink>

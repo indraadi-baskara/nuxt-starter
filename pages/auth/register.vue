@@ -23,7 +23,7 @@ async function submit() {
             <span class="bg-[#ff5722] text-white px-2 py-1 flex items-center gap-1"><Icon name="i-lucide-radio-button-checked" class="size-3" /> FASE 02 — REGISTRASI</span>
             <span class="bg-white border-2 border-black px-2 py-1">FASE 03 — VERIFIKASI B2B</span>
           </div>
-          <h1 class="text-headline-xl uppercase tracking-tighter mt-4">REGISTRASI ANGGOTA RESMI — DISTRIBUSI PENGAPON</h1>
+          <h1 class="text-headline-xl uppercase tracking-tighter mt-4">REGISTRASI ANGGOTA RESMI — DISTRIBUSI PERMATA PURI</h1>
           <p class="text-body-sm text-on-surface-variant mt-2">Pilih kategori akun. Bengkel mitra dapat diskon 14.5% + TOP 30 hari + e-Faktur DJP otomatis.</p>
 
           <div class="mt-6 grid sm:grid-cols-2 gap-3">

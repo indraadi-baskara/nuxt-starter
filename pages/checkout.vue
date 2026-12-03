@@ -6,7 +6,7 @@ const auth = useAuth()
 const form = reactive({ name: "", phone: "", address: "", courier: "SAME-DAY SMG (45 MENIT)", note: "" })
 const error = ref<string | null>(null)
 const busy = ref(false)
-const courierFee: Record<string, number> = { "SAME-DAY SMG (45 MENIT)": 25000, "REGULER J&T / JNE (1-2 HARI)": 15000, "AMBIL DI DEPOT PENGAPON": 0 }
+const courierFee: Record<string, number> = { "SAME-DAY SMG (45 MENIT)": 25000, "REGULER J&T / JNE (1-2 HARI)": 15000, "AMBIL DI DEPOT PERMATA PURI": 0 }
 const fee = computed(() => courierFee[form.courier] ?? 0)
 const grandTotal = computed(() => cart.subtotal.value + fee.value)
 onMounted(async () => {
@@ -75,8 +75,8 @@ async function placeOrder() {
             <VgInput v-model="form.name" label="Nama Lengkap *" placeholder="Budi Santoso" />
             <VgInput v-model="form.phone" label="No. HP / WhatsApp *" placeholder="08xxxxxxxxxx" />
           </div>
-          <VgInput v-model="form.address" label="Alamat Lengkap *" placeholder="Jl. Pengapon No. 12, Semarang" class="mt-4" />
-          <VgSelect v-model="form.courier" label="Kurir" :options="[ {label: 'SAME-DAY SMG (45 MENIT) — Rp 25.000', value: 'SAME-DAY SMG (45 MENIT)'}, {label: 'REGULER J&T / JNE — Rp 15.000', value: 'REGULER J&T / JNE (1-2 HARI)'}, {label: 'AMBIL DI DEPOT — Gratis', value: 'AMBIL DI DEPOT PENGAPON'} ]" class="mt-4" />
+          <VgInput v-model="form.address" label="Alamat Lengkap *" placeholder="Cluster Permata Prima, Jl. Permata V Blok AIIA No 12A, Ngaliyan" class="mt-4" />
+          <VgSelect v-model="form.courier" label="Kurir" :options="[ {label: 'SAME-DAY SMG (45 MENIT) — Rp 25.000', value: 'SAME-DAY SMG (45 MENIT)'}, {label: 'REGULER J&T / JNE — Rp 15.000', value: 'REGULER J&T / JNE (1-2 HARI)'}, {label: 'AMBIL DI DEPOT — Gratis', value: 'AMBIL DI DEPOT PERMATA PURI'} ]" class="mt-4" />
           <VgInput v-model="form.note" label="Catatan (opsional)" placeholder="Tinggalkan di pos satpam..." class="mt-4" />
           <div v-if="error" class="mt-3 border-2 border-black bg-[#ffdbd1] p-3 text-body-sm">{{ error }}</div>
         </VgCard>

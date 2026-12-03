@@ -11,8 +11,8 @@
       <div class="flex items-center gap-3">
         <span class="inline-flex items-center gap-1.5 border border-primary px-2 py-0.5 bg-surface-container-lowest">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span class="hidden sm:inline">DEPOT CENTRAL JAVA (PENGAPON)</span>
-          <span class="sm:hidden">PENGAPON</span>
+          <span class="hidden sm:inline">DEPOT CENTRAL JAVA (PERMATA PURI)</span>
+          <span class="sm:hidden">PERMATA PURI</span>
         </span>
         <span class="text-secondary font-bold">SYNC: LIVE 0.8s</span>
       </div>

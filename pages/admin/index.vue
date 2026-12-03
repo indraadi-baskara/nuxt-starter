@@ -23,7 +23,7 @@ onMounted(async () => { await auth.fetchMe(); await load() })
 
 <template>
   <div class="-m-6">
-    <BreadcrumbTelemetry trail="ADMIN // RINGKASAN OPERASIONAL — DEPOT PENGAPON SMG-01" />
+    <BreadcrumbTelemetry trail="ADMIN // RINGKASAN OPERASIONAL — DEPOT PERMATA PURI SMG-01" />
     <section class="w-full bg-white border-b-2 border-black">
       <div class="max-w-7xl mx-auto px-4 lg:px-10 py-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -37,7 +37,7 @@ onMounted(async () => { await auth.fetchMe(); await load() })
         <div class="mt-6 grid md:grid-cols-3 gap-3">
           <VgCard class="p-4"><div class="text-label-sm uppercase">Pesanan Masuk (all)</div><div class="text-headline-md">{{ orders.length }}</div><div class="text-body-sm text-on-surface-variant">Filter detail di tab Pesanan</div></VgCard>
           <VgCard class="p-4"><div class="text-label-sm uppercase">Verifikasi Pending</div><div class="text-headline-md">{{ bengkel.length }}</div><NuxtLink to="/admin/verifikasi" class="text-label-sm underline font-bold">Tinjau NIB →</NuxtLink></VgCard>
-          <VgCard class="p-4 bg-black text-white"><div class="text-label-sm text-[#ffb5a0] uppercase">Depot</div><div class="text-body-sm font-mono mt-1">PENGAPON SMG-01 · DOK D-04 · OPERATIONAL</div><div class="text-body-sm text-white/60 mt-1">Same-day 45 menit Ring 1</div></VgCard>
+          <VgCard class="p-4 bg-black text-white"><div class="text-label-sm text-[#ffb5a0] uppercase">Depot</div><div class="text-body-sm font-mono mt-1">PERMATA PURI SMG-01 · DOK D-04 · OPERATIONAL</div><div class="text-body-sm text-white/60 mt-1">Same-day 45 menit Ring 1</div></VgCard>
         </div>
 
         <div class="mt-6 flex gap-2">

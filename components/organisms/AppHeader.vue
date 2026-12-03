@@ -26,7 +26,7 @@ onMounted(() => auth.fetchMe())
           <span class="text-label-sm text-on-surface-variant">SUKU CADANG ASLI SEMARANG</span>
         </div>
         <div class="hidden xl:flex flex-col border-l-2 border-black/10 pl-3 ml-1">
-          <span class="text-label-sm text-secondary font-bold">DEPOT PENGAPON</span>
+          <span class="text-label-sm text-secondary font-bold">DEPOT PERMATA PURI</span>
           <span class="text-label-sm text-on-surface-variant font-mono">SPEC: CENTRAL JAVA ID</span>
         </div>
       </NuxtLink>

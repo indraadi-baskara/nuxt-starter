@@ -22,7 +22,7 @@ onMounted(async () => { await auth.fetchMe(); await load() })
     <section class="w-full bg-white border-b-2 border-black">
       <div class="max-w-7xl mx-auto px-4 lg:px-10 py-6">
         <h1 class="text-headline-xl uppercase tracking-tighter">KELOLA PESANAN</h1>
-        <p class="text-body-sm text-on-surface-variant mt-1">Update status dispatch dari Depot Pengapon — sinkron ke tracking pembeli.</p>
+        <p class="text-body-sm text-on-surface-variant mt-1">Update status dispatch dari Depot Permata Puri — sinkron ke tracking pembeli.</p>
 
         <div class="mt-4 flex flex-wrap gap-2 items-center">
           <select v-model="filter" class="border-2 border-black px-3 py-2 text-body-sm bg-white"><option value="">Semua status</option><option value="created">Created</option><option value="packing">Packing</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select>

@@ -3,7 +3,7 @@ const vin = ref("")
 const result = ref<null | { title: string; detail: string }>(null)
 function submit() {
   if (vin.value.trim().length < 8) { result.value = null; return }
-  result.value = { title: "TOYOTA INNOVA REBORN 2.4 G M/T DIESEL (2018)", detail: "Engine: 2GD-FTV • Chasis: GUN142R • Direct Parts Match: 98 komponen tersedia di Gudang Pengapon." }
+  result.value = { title: "TOYOTA INNOVA REBORN 2.4 G M/T DIESEL (2018)", detail: "Engine: 2GD-FTV • Chasis: GUN142R • Direct Parts Match: 98 komponen tersedia di Gudang Permata Puri." }
 }
 </script>
 

@@ -19,7 +19,7 @@ async function submit() {
       <div class="max-w-7xl mx-auto px-4 lg:px-10 py-10">
         <div class="max-w-md mx-auto">
           <div class="text-center">
-            <div class="inline-flex items-center gap-2 bg-black text-white px-3 py-1 font-label-sm uppercase"><Icon name="i-lucide-shield-check" class="size-4" /> DEPOT PENGAPON SMG-01 — SECURE PORTAL</div>
+            <div class="inline-flex items-center gap-2 bg-black text-white px-3 py-1 font-label-sm uppercase"><Icon name="i-lucide-shield-check" class="size-4" /> DEPOT PERMATA PURI SMG-01 — SECURE PORTAL</div>
             <h1 class="text-headline-xl uppercase tracking-tighter mt-3">MASUK PELANGGAN</h1>
             <p class="text-body-sm text-on-surface-variant mt-1">Retail B2C & Bengkel B2B — satu akun untuk semua depot.</p>
           </div>
@@ -37,7 +37,7 @@ async function submit() {
               </div>
             </div>
           </VgCard>
-          <p class="text-body-sm text-center text-on-surface-variant mt-4">Garansi 100% original — audit lab Pengapon. Hotline (024) 7692-8800</p>
+          <p class="text-body-sm text-center text-on-surface-variant mt-4">Garansi 100% original — audit lab Permata Puri. Hotline (024) 7692-8800</p>
         </div>
       </div>
     </section>

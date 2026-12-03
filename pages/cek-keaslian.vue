@@ -59,7 +59,7 @@ function preset(s: string) { serial.value = s; check() }
             <p class="text-label-sm uppercase font-bold">Validasi VIN (opsional)</p>
             <input v-model="vinCheck" placeholder="17 DIGIT NOMOR RANGKA" maxlength="17" class="mt-2 w-full border-2 border-black px-3 py-2 font-mono text-sm uppercase bg-white" />
             <p class="text-body-sm text-on-surface-variant mt-2">Cocokkan part dengan sasis sebelum klaim — mitigasi VIN mismatch.</p>
-            <NuxtLink to="/lokasi" class="mt-3 inline-flex items-center gap-2 border-2 border-black bg-white px-3 py-1.5 text-label-sm font-bold">Bawa ke Dock #03 Pengapon →</NuxtLink>
+            <NuxtLink to="/lokasi" class="mt-3 inline-flex items-center gap-2 border-2 border-black bg-white px-3 py-1.5 text-label-sm font-bold">Bawa ke Dock #03 Permata Puri →</NuxtLink>
           </VgCard>
         </div>
 
@@ -95,7 +95,7 @@ function preset(s: string) { serial.value = s; check() }
         <div class="mt-4 grid md:grid-cols-3 gap-3">
           <VgCard class="p-4"><h3 class="text-label-sm font-bold uppercase">POINT 01 — GRAFIR LASER & ETCHING 0.05MM</h3><p class="text-body-sm mt-2">Asli: dot-matrix mikron konstan, tidak pudar oli/brake cleaner. Palsu: sablon cat terkelupas bensin.</p><span class="mt-2 inline-block bg-black text-white px-2 py-0.5 font-mono text-xs">LOKASI: BIBIR LUAR ROTOR</span></VgCard>
           <VgCard class="p-4"><h3 class="text-label-sm font-bold uppercase">POINT 02 — HOLOGRAM 3D & BUBBLE ANTI-TAMPER</h3><p class="text-body-sm mt-2">Asli: perekat termal — dikelupas tinggalkan sarang lebah. Palsu: stiker polos tanpa void.</p><span class="mt-2 inline-block bg-[#ff5722] text-white px-2 py-0.5 font-mono text-xs">LIPATAN KEMASAN OEM</span></VgCard>
-          <VgCard class="p-4"><h3 class="text-label-sm font-bold uppercase">POINT 03 — KODE LOT & QR ATPM</h3><p class="text-body-sm mt-2">Scan QR → validasi lot pabrik ATPM ISO 9001:2015. Replika gagal sync database Pengapon.</p><span class="mt-2 inline-block bg-emerald-600 text-white px-2 py-0.5 font-mono text-xs">ATPM PROTOCOL</span></VgCard>
+          <VgCard class="p-4"><h3 class="text-label-sm font-bold uppercase">POINT 03 — KODE LOT & QR ATPM</h3><p class="text-body-sm mt-2">Scan QR → validasi lot pabrik ATPM ISO 9001:2015. Replika gagal sync database Permata Puri.</p><span class="mt-2 inline-block bg-emerald-600 text-white px-2 py-0.5 font-mono text-xs">ATPM PROTOCOL</span></VgCard>
         </div>
       </div>
     </section>

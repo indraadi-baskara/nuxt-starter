@@ -5,11 +5,11 @@
         <span class="inline-flex h-2.5 w-2.5 bg-[#ff5722] animate-pulse" />
         <span class="font-bold">STATUS INVENTARIS LIVE:</span>
         <span class="bg-white text-black font-bold px-1.5 py-0.5">14.820 PART TERVERIFIKASI</span>
-        <span class="hidden sm:inline text-white/60">GUDANG SMG-01 PENGAPON</span>
+        <span class="hidden sm:inline text-white/60">GUDANG SMG-01 PERMATA PURI</span>
       </div>
       <div class="flex items-center gap-4 text-[11px] text-white/60">
         <span>LAT: -6.9666° S, 110.4166° E</span>
-        <span class="text-[#ff5722] font-bold">KODE POS: 50132 SEMARANG</span>
+        <span class="text-[#ff5722] font-bold">KODE POS: 50189 SEMARANG</span>
       </div>
     </div>
   </div>

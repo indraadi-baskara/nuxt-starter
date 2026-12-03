@@ -25,7 +25,7 @@ const cats = [
         </div>
         <div class="bg-white border-[3px] border-black neo-shadow p-3 flex items-center gap-3">
           <span class="relative inline-flex h-3 w-3 bg-[#ff5722] border border-black"><span class="animate-ping absolute inline-flex h-full w-full bg-[#ff5722] opacity-75" /></span>
-          <div><div class="text-label-md uppercase font-bold tracking-wider">VERIFIED LOCAL SEMARANG INVENTORY</div><div class="text-label-sm uppercase text-[#444748]">DEPOT SMG-01 • 50132 JAWA TENGAH</div></div>
+          <div><div class="text-label-md uppercase font-bold tracking-wider">VERIFIED LOCAL SEMARANG INVENTORY</div><div class="text-label-sm uppercase text-[#444748]">DEPOT SMG-01 • 50189 JAWA TENGAH</div></div>
         </div>
       </div>
 

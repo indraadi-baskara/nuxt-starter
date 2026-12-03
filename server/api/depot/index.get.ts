@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
   // static fallback if DB empty (pre-seed)
   if (!byDepot.size) byDepot.set("SMG-01", { depotId: "SMG-01", totalQty: 0, reserved: 0, skus: 0, raks: new Set() as any });
   const depots = [
-    { id: "SMG-01", name: "Sentral Depot Pengapon", address: "Jl. Pengapon No. 12, Semarang", hours: "Senin–Sabtu 08:00–17:00 WIB", phone: "(024) 7692-8800", lat: -6.9667, lng: 110.4167 },
+    { id: "SMG-01", name: "Sentral Depot Permata Puri", address: "Permata Puri, Cluster Permata Prima, Jalan Permata V, Blok AIIA No 12A, Ngaliyan, Kota Semarang, Jawa Tengah 50189", hours: "Senin–Sabtu 08:00–17:00 WIB", phone: "(024) 7692-8800", lat: -6.9932, lng: 110.3455 },
     { id: "SMG-02", name: "Depot Ungaran", address: "Jl. Diponegoro 88, Ungaran", hours: "Senin–Sabtu 08:00–16:00 WIB", phone: "(024) 7692-8801", lat: -7.1384, lng: 110.4049 },
   ];
   return {

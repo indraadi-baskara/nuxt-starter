@@ -34,7 +34,7 @@ const category = defineModel<string>("category", { default: "" })
 
       <div class="bg-primary text-on-primary border-2 border-black p-3">
         <p class="text-label-sm uppercase font-bold text-white">KETERSEDIAAN SEMARANG</p>
-        <label class="mt-2 flex items-center gap-2 text-body-sm"><input type="radio" checked class="accent-black" /> READY DEPOT PENGAPON — Same-Day</label>
+        <label class="mt-2 flex items-center gap-2 text-body-sm"><input type="radio" checked class="accent-black" /> READY DEPOT PERMATA PURI — Same-Day</label>
         <label class="flex items-center gap-2 text-body-sm mt-1"><input type="radio" class="accent-black" /> Semua sumber (indent 1-2 hari)</label>
       </div>
 

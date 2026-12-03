@@ -61,7 +61,7 @@ test.describe("Vem Garage smoke — katalog → keranjang → checkout → pesan
     await expect(page.getByText("Data Penerima")).toBeVisible();
     await page.getByPlaceholder("Budi Santoso").fill(name);
     await page.getByPlaceholder("08xxxxxxxxxx").fill("081234567890");
-    await page.getByPlaceholder("Jl. Pengapon No. 12, Semarang").fill("Jl. Pengapon No.44 Semarang");
+    await page.getByPlaceholder("Cluster Permata Prima").fill("Cluster Permata Prima, Jl. Permata V Blok AIIA No 12A, Ngaliyan");
     await page.getByRole("button", { name: "Buat Pesanan" }).click();
 
     // 5) redirect to pesanan/[id]
