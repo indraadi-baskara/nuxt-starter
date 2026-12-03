@@ -7,12 +7,11 @@ export type FeaturedItem = {
 defineProps<{ items: FeaturedItem[]; activeCategory: string }>()
 defineEmits<{ add: [item: FeaturedItem]; filter: [cat: string] }>()
 const cats = [
-  { id: "all", label: "Semua Kategori (14.820)" },
-  { id: "brake", label: "Sistem Pengereman" },
-  { id: "filter", label: "Filtrasi & Oli" },
-  { id: "suspension", label: "Suspensi & Kemudi" },
-  { id: "ignition", label: "Pengapian & Kelistrikan" },
+  { id: "all", label: "Semua Kategori (6)" },
   { id: "engine", label: "Engine Parts" },
+  { id: "suspension", label: "Kaki-Kaki & Suspensi" },
+  { id: "interior", label: "Interior & Kemudi" },
+  { id: "exhaust", label: "Knalpot & Exhaust" },
 ]
 </script>
 

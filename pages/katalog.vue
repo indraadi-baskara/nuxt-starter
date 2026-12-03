@@ -57,6 +57,7 @@ function onGarasiChange(v: any) {
               :price="p.price"
               :compare-at="p.compareAt"
               :badge="p.badge"
+              :image="p.image"
               :specs="p.specs"
               :b2b-tier="p.b2bTier"
               :to="`/produk/${p.id}`"

@@ -1,19 +1,23 @@
 import { getDb } from "./index";
 import { product, inventoryLot, serial, bengkelPricing } from "./schema";
+import { notInArray } from "drizzle-orm";
 
 const PRODUCTS = [
-  { sku: "VG-BRK-08412", title: "Kampas Rem Depan Bendix General CT", subtitle: "Toyota Innova Reborn 2016-2022 / Fortuner VRZ", brand: "Bendix", category: "Pengereman", price: 465000, badge: "GENUINE", image: "https://picsum.photos/seed/vg-brake-bendix-08412/600/400", specs: [{ label: "Kualitas", value: "OEM Replacement" }, { label: "Lokasi", value: "Rak B-04 Pengapon" }], rak: "Rak B-04 Pengapon", qty: 8 },
-  { sku: "VG-FLT-11902", title: "Filter Udara Denso OEM High-Flow", subtitle: "Honda Civic Turbo 1.5 & CR-V Turbo Gen 5", brand: "Denso", category: "Filtrasi", price: 185000, badge: "GENUINE", image: "https://picsum.photos/seed/vg-filter-denso-11902/600/400", specs: [{ label: "Sertifikasi", value: "Denso Direct Lot" }, { label: "Lokasi", value: "Rak F-12" }], rak: "Rak F-12", qty: 14 },
-  { sku: "VG-SUS-44109", title: "Shock Absorber Kayaba Excel-G (Depan)", subtitle: "Toyota Avanza / Xenia 2012-2019", brand: "Kayaba", category: "Suspensi", price: 890000, badge: "READY", image: "https://picsum.photos/seed/vg-susp-kayaba-44109/600/400", specs: [{ label: "Garansi", value: "12 Bulan" }, { label: "Lokasi", value: "Rak S-03" }], rak: "Rak S-03", qty: 6 },
-  { sku: "VG-IGN-77291", title: "Busi Iridium NGK Laser (Set 4 Pcs)", subtitle: "Honda Jazz GK5 / Brio / HR-V 1.5", brand: "NGK", category: "Pengapian", price: 440000, badge: "GENUINE", image: "https://picsum.photos/seed/vg-ign-ngk-77291/600/400", specs: [{ label: "Heat Range", value: "6" }, { label: "Lokasi", value: "Rak I-08" }], rak: "Rak I-08", qty: 19 },
-  { sku: "VG-OIL-09115", title: "Filter Oli Genuine Toyota 90915-YZZE1", subtitle: "Avanza, Calya, Yaris, Vios, Sienta", brand: "Toyota", category: "Oli", price: 55000, badge: "GENUINE", image: "https://picsum.photos/seed/vg-oil-toyota-09115/600/400", specs: [{ label: "Barcode", value: "QR ATPM" }, { label: "Lokasi", value: "Rak O-02" }], rak: "Rak O-02", qty: 42 },
-  { sku: "VG-TRN-55104", title: "Kopling Set Exedy Clutch Kit (3 Pcs)", subtitle: "Pajero Sport 2.5 & Triton 4D56", brand: "Exedy", category: "Transmisi", price: 2450000, badge: "READY", image: "https://picsum.photos/seed/vg-trn-exedy-55104/600/400", specs: [{ label: "Torque", value: "450 Nm" }, { label: "Lokasi", value: "Rak K-01" }], rak: "Rak K-01", qty: 3 },
+  { sku: "VG-EXH-22108", title: "Knalpot Racing Stainless Free Flow", subtitle: "Universal 2 inci — Honda Brio, Jazz, Toyota Avanza", brand: "Custom Fabrication", category: "Knalpot", price: 1850000, badge: "READY", image: "/images/products/knalpot.jpg", specs: [{ label: "Material", value: "Stainless 304" }, { label: "Lokasi", value: "Rak E-01 Pengapon" }], rak: "Rak E-01", qty: 6 },
+  { sku: "VG-WHL-10418", title: "Velg Racing Putih 17 inci 5-Spoke", subtitle: "PCD 5x114.3 — Civic, CR-V, Innova", brand: "Racing Wheels", category: "Velg & Roda", price: 1250000, badge: "READY", image: "/images/products/velg.jpg", specs: [{ label: "Ukuran", value: "17 x 7.5J" }, { label: "Lokasi", value: "Rak W-02 Pengapon" }], rak: "Rak W-02", qty: 8 },
+  { sku: "VG-ENG-33427", title: "Cam Gear Adjustable HKS", subtitle: "Honda B/D/H Series DOHC VTEC", brand: "HKS", category: "Mesin", price: 2750000, badge: "GENUINE", image: "/images/products/camgear.jpg", specs: [{ label: "Adjustable", value: "±10 derajat" }, { label: "Lokasi", value: "Rak M-03 Pengapon" }], rak: "Rak M-03", qty: 3 },
+  { sku: "VG-SUS-61204", title: "Lower Arm & Tie Bar Set", subtitle: "Honda Civic EG/EK, Integra — set 4 pcs", brand: "Performance Suspension", category: "Suspensi", price: 1450000, badge: "READY", image: "/images/products/lowerarm.jpg", specs: [{ label: "Isi", value: "4 pcs per set" }, { label: "Lokasi", value: "Rak S-05 Pengapon" }], rak: "Rak S-05", qty: 5 },
+  { sku: "VG-INT-55112", title: "Setir Racing 350mm + Boss Kit", subtitle: "Universal — Honda, Toyota, Daihatsu", brand: "Aftermarket", category: "Interior", price: 950000, badge: "READY", image: "/images/products/setir.jpg", specs: [{ label: "Diameter", value: "350 mm" }, { label: "Lokasi", value: "Rak I-02 Pengapon" }], rak: "Rak I-02", qty: 6 },
+  { sku: "VG-ENG-77341", title: "Cover Klep VTEC Honda (Blue)", subtitle: "Honda B16/B18 DOHC VTEC", brand: "Honda", category: "Mesin", price: 1250000, badge: "GENUINE", image: "/images/products/klep.jpg", specs: [{ label: "Material", value: "Aluminium" }, { label: "Lokasi", value: "Rak M-04 Pengapon" }], rak: "Rak M-04", qty: 4 },
 ];
 
 async function main() {
   const db = getDb();
   for (const p of PRODUCTS) {
-    await db.insert(product).values({ sku: p.sku, title: p.title, subtitle: p.subtitle, brand: p.brand, category: p.category, price: p.price, badge: p.badge, image: p.image, specs: p.specs }).onConflictDoUpdate({ target: product.sku, set: { title: p.title, subtitle: p.subtitle, brand: p.brand, category: p.category, price: p.price, badge: p.badge, image: p.image, specs: p.specs } });
+    // specs is a text column in json mode; pass pre-serialized JSON so the driver
+    // doesn't send it as a Postgres array literal ({"{\"label\"...}"}).
+    const specsJson = JSON.stringify(p.specs);
+    await db.insert(product).values({ sku: p.sku, title: p.title, subtitle: p.subtitle, brand: p.brand, category: p.category, price: p.price, badge: p.badge, image: p.image, specs: specsJson as any }).onConflictDoUpdate({ target: product.sku, set: { title: p.title, subtitle: p.subtitle, brand: p.brand, category: p.category, price: p.price, badge: p.badge, image: p.image, specs: specsJson as any } });
     await db.insert(inventoryLot).values({ id: `lot_${p.sku}`, sku: p.sku, depotId: "SMG-01", rak: p.rak, qty: p.qty, reserved: 0 }).onConflictDoUpdate({ target: inventoryLot.id, set: { qty: p.qty, rak: p.rak } });
     // seed 2 serials per SKU
     for (let i = 1; i <= 2; i++) {
@@ -27,6 +31,10 @@ async function main() {
       await db.insert(bengkelPricing).values({ id: `bp_${p.sku}_${tier}`, sku: p.sku, tier, price: b2b }).onConflictDoNothing();
     }
   }
+  // The catalog mirrors the shop's real stock photos, so retire any SKU that is
+  // no longer listed. Rows are kept (active=false) so past orders keep their
+  // product reference instead of hitting the FK.
+  await db.update(product).set({ active: false }).where(notInArray(product.sku, PRODUCTS.map((p) => p.sku)));
   console.log("seed done", PRODUCTS.length, "products + lots + serials + B2B pricing");
 }
 main().catch((e) => { console.error(e); process.exit(1); });

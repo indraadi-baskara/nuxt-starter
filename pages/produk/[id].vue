@@ -26,6 +26,13 @@ watchEffect(async () => {
   } catch {}
 })
 const resolved = computed(() => product.value ?? fetched.value)
+const lokasi = computed(() => {
+  const raw: any = resolved.value?.specs ?? []
+  let specs: Array<{ label: string; value: string }> = []
+  if (Array.isArray(raw)) specs = raw
+  else if (typeof raw === "string") { try { const p = JSON.parse(raw); specs = Array.isArray(p) ? p : [] } catch {} }
+  return specs.find((s) => /lokasi|rak/i.test(s.label))?.value ?? "Depot Pengapon SMG-01"
+})
 const qty = ref(1)
 const vinInput = ref("")
 const vinOk = ref<boolean | null>(null)
@@ -41,17 +48,17 @@ function buyNow() { addToCart(); navigateTo('/keranjang') }
     <div class="w-full bg-surface-container border-b-2 border-black px-4 lg:px-10 py-2">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-2 text-label-sm uppercase">
         <NuxtLink to="/katalog" class="text-on-surface-variant hover:text-black">KATALOG</NuxtLink><span class="text-secondary-container">›</span>
-        <span class="text-on-surface-variant">SISTEM PENGEREMAN</span><span class="text-secondary-container">›</span>
+        <span class="text-on-surface-variant">{{ (resolved.category || 'Katalog').toUpperCase() }}</span><span class="text-secondary-container">›</span>
         <span class="bg-black text-white px-1.5 py-0.5 font-bold">{{ resolved.sku }}</span>
-        <span class="hidden md:inline-flex items-center gap-1 ml-auto bg-white border border-black px-2 py-0.5"><span class="w-2 h-2 bg-emerald-500 animate-pulse rounded-full" /> CHASSIS: HONDA CIVIC FC/FK 1.5 TURBO</span>
+        <span class="hidden md:inline-flex items-center gap-1 ml-auto bg-white border border-black px-2 py-0.5"><span class="w-2 h-2 bg-emerald-500 animate-pulse rounded-full" /> KECOCOKAN: {{ (resolved.subtitle || 'UNIVERSAL').toUpperCase() }}</span>
       </div>
     </div>
 
     <!-- Trust strip -->
     <div class="w-full bg-surface-container-lowest border-b-2 border-black px-4 lg:px-10 py-2">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-2 text-label-sm">
-        <span class="inline-flex items-center gap-1 bg-black text-white px-2 py-1"><Icon name="i-lucide-badge-check" class="size-3" /> OEM CERTIFIED #8020584 — QC PASS</span>
-        <span class="inline-flex items-center gap-1 bg-emerald-600 text-white px-2 py-1"><Icon name="i-lucide-warehouse" class="size-3" /> STOK: 4 SET DI RAK B-04 DEPOT PENGAPON</span>
+        <span class="inline-flex items-center gap-1 bg-black text-white px-2 py-1"><Icon name="i-lucide-badge-check" class="size-3" /> OEM CERTIFIED — QC PASS</span>
+        <span class="inline-flex items-center gap-1 bg-emerald-600 text-white px-2 py-1"><Icon name="i-lucide-warehouse" class="size-3" /> STOK TERSEDIA DI {{ lokasi.toUpperCase() }}</span>
         <span class="inline-flex items-center gap-1 bg-[#ff5722] text-white px-2 py-1"><Icon name="i-lucide-shield-check" class="size-3" /> GARANSI 300% UANG KEMBALI OTENTIK</span>
       </div>
     </div>
@@ -64,12 +71,12 @@ function buyNow() { addToCart(); navigateTo('/keranjang') }
           <span v-else class="grid place-items-center size-full"><Icon name="i-lucide-image-off" class="size-8 text-black/20" /></span>
           <span class="absolute top-2 left-2 bg-white border-2 border-black px-2 py-1 text-label-sm font-bold">{{ resolved.badge ?? 'GENUINE' }}</span>
         </div>
-        <div class="grid grid-cols-3 gap-2 mt-2">
-          <img v-for="i in 3" :key="i" :src="`https://picsum.photos/seed/vg-pdp-${resolved.id}-${i}/300/300`" :alt="`${resolved.title} detail ${i}`" class="aspect-square w-full object-cover border-2 border-black bg-white" loading="lazy" />
+        <div class="grid grid-cols-3 gap-2 mt-2" v-if="resolved.image">
+          <img v-for="(pos, i) in ['left top', 'center', 'right bottom']" :key="i" :src="resolved.image" :style="{ objectPosition: pos }" :alt="`${resolved.title} detail ${i + 1}`" class="aspect-square w-full object-cover border-2 border-black bg-white" loading="lazy" />
         </div>
         <div class="mt-3 bg-black text-white p-3 border-2 border-black">
           <p class="text-label-sm uppercase font-bold flex items-center gap-2"><Icon name="i-lucide-ruler" class="size-4" /> Toleransi presisi ±0.015mm — QC batch 2025/Q1</p>
-          <p class="text-body-sm text-white/70 mt-1">Cross-reference: HONDA 45251-TBA-A00 / BREMBO 09.C306.11 — 100% direct interchange.</p>
+          <p class="text-body-sm text-white/70 mt-1">Cross-reference part number tercantum di e-Faktur — 100% direct interchange.</p>
         </div>
       </VgCard>
 
@@ -116,13 +123,13 @@ function buyNow() { addToCart(); navigateTo('/keranjang') }
 
         <!-- Bundle -->
         <VgCard class="p-4 bg-surface-container">
-          <h3 class="text-label-md uppercase font-bold flex items-center gap-2"><Icon name="i-lucide-package" class="size-4" /> BUNDLE REKOMENDASI PEMASANGAN LENGKAP</h3>
+          <h3 class="text-label-md uppercase font-bold flex items-center gap-2"><Icon name="i-lucide-package" class="size-4" /> PART PENDUKUNG PEMASANGAN</h3>
           <div class="mt-3 grid grid-cols-3 gap-2">
-            <div class="border-2 border-black bg-white p-2 text-center"><img src="https://picsum.photos/seed/vg-bundle-brake/200/200" class="w-full aspect-square object-cover border border-black" /><p class="text-label-sm mt-1">Kampas Rem Bendix CT</p><p class="text-label-sm font-bold">Rp 465.000</p></div>
-            <div class="border-2 border-black bg-white p-2 text-center"><img src="https://picsum.photos/seed/vg-bundle-oil/200/200" class="w-full aspect-square object-cover border border-black" /><p class="text-label-sm mt-1">Minyak Rem DOT4</p><p class="text-label-sm font-bold">Rp 85.000</p></div>
-            <div class="border-2 border-black bg-white p-2 text-center"><img src="https://picsum.photos/seed/vg-bundle-clean/200/200" class="w-full aspect-square object-cover border border-black" /><p class="text-label-sm mt-1">Cleaner + Grease</p><p class="text-label-sm font-bold">Rp 45.000</p></div>
+            <NuxtLink to="/produk/0418" class="border-2 border-black bg-white p-2 text-center"><img src="/images/products/velg.jpg" alt="Velg Racing Putih 17 inci" class="w-full aspect-square object-cover border border-black" /><p class="text-label-sm mt-1">Velg Racing 17 inci</p><p class="text-label-sm font-bold">Rp 1.250.000</p></NuxtLink>
+            <NuxtLink to="/produk/7341" class="border-2 border-black bg-white p-2 text-center"><img src="/images/products/klep.jpg" alt="Cover Klep VTEC Honda" class="w-full aspect-square object-cover border border-black" /><p class="text-label-sm mt-1">Cover Klep VTEC</p><p class="text-label-sm font-bold">Rp 1.250.000</p></NuxtLink>
+            <NuxtLink to="/produk/5112" class="border-2 border-black bg-white p-2 text-center"><img src="/images/products/setir.jpg" alt="Setir Racing 350mm" class="w-full aspect-square object-cover border border-black" /><p class="text-label-sm mt-1">Setir Racing 350mm</p><p class="text-label-sm font-bold">Rp 950.000</p></NuxtLink>
           </div>
-          <VgButton variant="outline" class="w-full mt-3" @click="addToCart">Tambah Bundle Hemat — Rp 595.000</VgButton>
+          <VgButton variant="outline" class="w-full mt-3" @click="addToCart">Tambah ke Keranjang</VgButton>
         </VgCard>
 
         <VgCard class="p-4 bg-[#ffdbd1] border-black">

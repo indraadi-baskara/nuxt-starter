@@ -5,7 +5,10 @@ import { eq } from "drizzle-orm";
 export default defineEventHandler(async (event) => {
   const db = getDb();
   const activeProducts = await db.select().from(product).where(eq(product.active, true)) as any[];
-  const lots = await db.select().from(inventoryLot) as any[];
+  // Only count lots for products still in the catalog: retiring a SKU keeps its
+  // row (and stock) for order history, but it must not inflate depot totals.
+  const activeSkus = new Set(activeProducts.map((p: any) => p.sku));
+  const lots = (await db.select().from(inventoryLot) as any[]).filter((l: any) => activeSkus.has(l.sku));
 
   const totalSku = activeProducts.length;
   let totalQty = 0;
